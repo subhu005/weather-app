@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My Aesthetic Weather</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="theme-default">
+  <div class="app">
+    <header class="topbar">
+      <h1 class="brand">Weather app</h1>
+      <form id="searchForm" class="search">
+        <input id="cityInput" type="text" placeholder="Search city… (e.g., Bhubaneswar)" required />
+        <button id="searchBtn" type="submit" aria-label="Search">🔎</button>
+        <button id="geoBtn" type="button" aria-label="Use my location" title="Use my location">📍</button>
+      </form>
+    </header>
+
+    <main class="content">
+      <section class="card main-card">
+        <div class="emoji-wrap">
+          <div id="sticker" class="sticker" aria-hidden="true">☁️</div>
+        </div>
+        <div class="info">
+          <h2 id="cityName" class="city">—</h2>
+          <div class="temp-line">
+            <span id="temperature" class="temp">—°C</span>
+            <span id="description" class="desc">Search a city to begin</span>
+          </div>
+
+          <div class="meta-grid">
+            <div class="meta">
+              <span>Feels like</span>
+              <strong id="feelsLike">—°C</strong>
+            </div>
+            <div class="meta">
+              <span>Humidity</span>
+              <strong id="humidity">—%</strong>
+            </div>
+            <div class="meta">
+              <span>Wind</span>
+              <strong id="wind">— m/s</strong>
+            </div>
+            <div class="meta">
+              <span>Clouds</span>
+              <strong id="clouds">—%</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="statusArea" class="status" role="status" aria-live="polite"></section>
+    </main>
+
+    <!-- Weather overlays created/removed by JS -->
+    <div id="fx-rain" class="fx fx-rain" hidden></div>
+    <div id="fx-snow" class="fx fx-snow" hidden></div>
+
+    <footer class="footer">
+      <p>
+        Built for convenience. Data: OpenWeatherMap.
+      </p>
+    </footer>
+  </div>
+
+  <div id="spinner" class="spinner" hidden aria-hidden="true"></div>
+  <script src="app.js"></script>
+</body>
+</html>
